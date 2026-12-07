@@ -41,9 +41,9 @@ listenForApprovedMessages();
 
 
 const introVideoWrapper = document.querySelector(".intro-video"),
-  introVideo = introVideoWrapper?.querySelector("video");
+  introVideo = introVideoWrapper.querySelector("video");
 
-introVideoWrapper.addEventListener("click", async () => {
+introVideoWrapper.addEventListener("click", () => {
   audioContext = new AudioContext();
   audioContext.resume().catch((error) => {
     console.error("Unable to start background audio:", error);
@@ -55,10 +55,10 @@ introVideoWrapper.addEventListener("click", async () => {
   setTimeout(async () => {
     document.body.classList.remove("no-overflow");
     introVideoWrapper.classList.add('fade-out');
-    const music = await fetchBackgroundMusic();
-
-    startAnimation();
     startFallingDecorations();
+
+    const music = await fetchBackgroundMusic();
+    startAnimation();
     music.start()
 
     setTimeout(() => {
