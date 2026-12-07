@@ -18,12 +18,10 @@ const firebaseApp = initializeApp(firebaseConfig);
 const database = getDatabase(firebaseApp);
 let languageMessages = {};
 
-const params = new URLSearchParams(location.search);
 const supportedLanguages = ['ar', 'en'];
-const deviceLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language || 'en'])
+let lang = (navigator.languages?.length ? navigator.languages : [navigator.language || 'en'])
   .map((language) => language.split('-')[0].toLowerCase())
   .find((language) => supportedLanguages.includes(language)) || 'en';
-let lang = supportedLanguages.includes(params.get('lang')) ? params.get('lang') : deviceLanguage;
 const musicUrl = `./assets/sounds/music-${Math.round(Math.random() * 4) + 1}.mp3`;
 let audioContext;
 let localizationRequest = 0;
@@ -45,7 +43,7 @@ listenForApprovedMessages();
 const introVideoWrapper = document.querySelector(".intro-video"),
   introVideo = introVideoWrapper?.querySelector("video");
 
-introVideoWrapper?.addEventListener("click", async () => {
+introVideoWrapper.addEventListener("click", async () => {
   audioContext = new AudioContext();
   audioContext.resume().catch((error) => {
     console.error("Unable to start background audio:", error);
@@ -53,12 +51,11 @@ introVideoWrapper?.addEventListener("click", async () => {
   observeWindowVisibilityChange();
 
   introVideo.play();
-  const music = await fetchBackgroundMusic();
 
-  setTimeout(() => {
+  setTimeout(async () => {
     document.body.classList.remove("no-overflow");
-
     introVideoWrapper.classList.add('fade-out');
+    const music = await fetchBackgroundMusic();
 
     startAnimation();
     startFallingDecorations();
