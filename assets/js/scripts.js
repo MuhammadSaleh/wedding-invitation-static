@@ -11,8 +11,9 @@ const firebaseConfig = {
   appId: "1:857124892462:web:114eb7563e8295569094bf"
 };
 
-const uploadingWorkerEndpoint = "https://api.dimu.me/upload";
-// const uploadingWorkerEndpoint = "http://127.0.0.1:8787/upload";
+const uploadingWorkerEndpoint = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "http://127.0.0.1:8787/upload"
+  : "https://api.dimu.me/upload";
 
 const firebaseApp = initializeApp(firebaseConfig);
 const database = getDatabase(firebaseApp);
